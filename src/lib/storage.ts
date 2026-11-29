@@ -9,6 +9,7 @@ export function emptyState(): AppState {
     lang: "en",
     straightSets: false,
     sound: true,
+    autoReps: false,
     rulesOpen: true,
     logs: {},
     archive: [],
@@ -66,6 +67,7 @@ export function sanitize(raw: unknown): AppState | null {
   state.lang = source.lang === "pt" ? "pt" : "en";
   state.straightSets = Boolean(source.straightSets);
   state.sound = source.sound !== false;
+  state.autoReps = source.autoReps === true;
   state.rulesOpen = source.rulesOpen !== false;
   const repeats = Number(source.phase0Repeats);
   state.phase0Repeats = Number.isFinite(repeats) ? Math.max(0, Math.min(99, Math.floor(repeats))) : 0;

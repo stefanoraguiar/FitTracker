@@ -96,6 +96,7 @@ export type AppState = {
   lang: Lang;
   straightSets: boolean;
   sound: boolean;
+  autoReps: boolean;
   rulesOpen: boolean;
   logs: Record<string, SlotLog>;
   archive: ArchivedLog[];
