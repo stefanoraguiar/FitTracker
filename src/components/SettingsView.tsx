@@ -1,11 +1,12 @@
 import { useRef, useState } from "react";
 import { playStartTick, unlockAudio } from "../lib/beep";
 import { exportPayload } from "../lib/storage";
+import { repText } from "../lib/uiCopy";
 import { useStore } from "../state/store";
 import { RuleList } from "./Rules";
 
 export function SettingsView() {
-  const { state, setStraightSets, setSound, repeatPhase0, importState, reset } = useStore();
+  const { state, setStraightSets, setSound, setAutoReps, repeatPhase0, importState, reset } = useStore();
   const fileRef = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState("");
   const [repeatConfirm, setRepeatConfirm] = useState(false);
@@ -81,6 +82,18 @@ export function SettingsView() {
           A soft tick when rest starts, then a chime when it ends. The phone vibrates at the end when it can. iPhone
           stays quiet while the screen is locked and plays the chime when you open the app again.
         </p>
+        <button
+          type="button"
+          className={state.autoReps ? "mode on stack" : "mode stack"}
+          aria-pressed={state.autoReps}
+          data-testid="auto-reps"
+          onClick={() => setAutoReps(!state.autoReps)}
+        >
+          <span>{repText(state.lang).toggle}</span>
+          <span className="mode-sub">{repText(state.lang === "en" ? "pt" : "en").toggle}</span>
+        </button>
+        <p className="hint">{repText(state.lang).hint}</p>
+        <p className="hint">{repText(state.lang === "en" ? "pt" : "en").hint}</p>
       </section>
 
       <section className="panel">

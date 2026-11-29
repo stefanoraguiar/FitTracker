@@ -42,6 +42,8 @@ export default defineConfig({
         ],
       },
       workbox: {
+        cacheId: "fittracker-v2",
+        cleanupOutdatedCaches: true,
         globPatterns: ["**/*.{js,css,html,svg,png,webp,woff2,ico,webmanifest}"],
         navigateFallback: "index.html",
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,

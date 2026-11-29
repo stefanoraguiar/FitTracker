@@ -18,6 +18,7 @@ type Action =
   | { type: "lang"; lang: Lang }
   | { type: "straight"; on: boolean }
   | { type: "sound"; on: boolean }
+  | { type: "auto-reps"; on: boolean }
   | { type: "rules"; open: boolean }
   | { type: "weight"; meta: SlotMeta; index: number; weightKg: number | null }
   | { type: "reps"; meta: SlotMeta; index: number; reps: string }
@@ -71,6 +72,8 @@ function reducer(state: AppState, action: Action): AppState {
       return { ...state, straightSets: action.on };
     case "sound":
       return { ...state, sound: action.on };
+    case "auto-reps":
+      return { ...state, autoReps: action.on };
     case "rules":
       return { ...state, rulesOpen: action.open };
     case "weight":
@@ -148,6 +151,7 @@ type Store = {
   setLang: (lang: Lang) => void;
   setStraightSets: (on: boolean) => void;
   setSound: (on: boolean) => void;
+  setAutoReps: (on: boolean) => void;
   setRulesOpen: (open: boolean) => void;
   setWeight: (meta: SlotMeta, index: number, weightKg: number | null) => void;
   setReps: (meta: SlotMeta, index: number, reps: string) => void;
@@ -185,6 +189,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setLang: (lang) => dispatch({ type: "lang", lang }),
       setStraightSets: (on) => dispatch({ type: "straight", on }),
       setSound: (on) => dispatch({ type: "sound", on }),
+      setAutoReps: (on) => dispatch({ type: "auto-reps", on }),
       setRulesOpen: (open) => dispatch({ type: "rules", open }),
       setWeight: (meta, index, weightKg) => dispatch({ type: "weight", meta, index, weightKg }),
       setReps: (meta, index, reps) => dispatch({ type: "reps", meta, index, reps }),

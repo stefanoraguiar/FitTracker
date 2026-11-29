@@ -6,6 +6,7 @@ import { useStore } from "../state/store";
 import type { ProgramExercise, SlotMeta, Unit } from "../types";
 import { ExerciseVisual } from "./ExerciseVisual";
 import { CheckIcon } from "./Icons";
+import { RepCounter } from "./RepCounter";
 
 function WeightField({
   weightKg,
@@ -122,7 +123,8 @@ export function ExerciseCard({
           const placeholder = fallbackKg == null ? "" : kgToDisplay(fallbackKg, state.unit);
           const currentKg = set?.weightKg ?? null;
           return (
-            <div className={set?.done ? "set-row done" : "set-row"} key={index}>
+            <div className="set-block" key={index}>
+            <div className={set?.done ? "set-row done" : "set-row"}>
               <span className="set-no">{index + 1}</span>
               <div className="stepper">
                 <button
@@ -179,6 +181,14 @@ export function ExerciseCard({
               >
                 <CheckIcon />
               </button>
+            </div>
+            {state.autoReps ? (
+              <RepCounter
+                lang={state.lang}
+                sound={state.sound}
+                onCommit={(count) => setReps(meta, index, String(count))}
+              />
+            ) : null}
             </div>
           );
         })}
